@@ -1,21 +1,27 @@
 # Gestor de suministros y raciones
 
-Calcula raciones y agua necesarias según personal y días de ejercicio.
+## Problema que resuelve
+Calcular a ojo la comida y el agua de un ejercicio de varios días es la receta para quedarse corto el último día o cargar de más. Este gestor calcula las necesidades exactas según personal y días, añade una reserva de seguridad y comprueba si el stock disponible alcanza.
 
-Categoría: Sistemas militares (simulación y gestión). Proyecto de Carlos Destrades (nonenine6534), parte de su serie de 70 repositorios de práctica.
+## Qué hace
+- `necesidades(personal, dias, reserva_pct)`: raciones (3 por persona y día) y agua (3,5 litros por persona y día), con reserva porcentual configurable.
+- `revisar_stock(...)`: cuánto falta de cada cosa si el stock no alcanza y cuántos días de autonomía da el stock actual.
 
-## Cómo correrlo
-
+## Cómo ejecutarlo
 ```bash
-python3 main.py
+python3 main.py        # demo: 40 personas, 5 días, stock de 600 raciones y 700 L
+python3 test_main.py   # 4 pruebas
 ```
+Sin dependencias externas (solo biblioteca estándar de Python 3).
 
-## Qué incluye
-
-- Código fuente pequeño, comentado y ejecutable sin dependencias externas.
-- Datos de ejemplo para probarlo al instante.
-- `main.py` con simulación determinista y datos de ejemplo.
+## Ejemplo de salida
+```
+Necesidades (con 10% de reserva): 660 raciones y 771 litros de agua
+¿Alcanza el stock? no
+Faltan: 60 raciones y 71 litros
+Autonomía con el stock actual: 5 días
+```
 
 ## Nota
 
-Proyecto educativo y de simulación/gestión. No contiene instrucciones de armas ni datos reales sensibles.
+Proyecto educativo de simulación/gestión de Carlos Destrades (nonenine6534), parte de su serie de repositorios de práctica. Sin instrucciones de armas ni datos reales sensibles; los datos de ejemplo son inventados.
